@@ -12,6 +12,25 @@ body.dark {
   margin: 0 20px;
 }
 
-.disp {
-  text-indent: 50;
+.app {
+  display: flex;
+  flex-direction: column; /* stack items vertically */
+  align-items: center; /* center horizontally */
+  justify-content: center; /* center vertically */
+  height: 100vh; /* full viewport height */
+  text-align: center;
+}
+
+body {
+  margin: 0; /* remove default browser margin */
+  height: 100vh; /* full viewport height */
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: center;
+}
+
+.btn-grp {
+  display: flex;
+  gap: 12px;                /* space between buttons */
+  margin-top: 20px;
 }

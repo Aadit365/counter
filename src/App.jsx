@@ -7,42 +7,47 @@ function App() {
 
   useEffect(() => { document.body.className = theme;}, [theme]);
   
+  useEffect(() => {
+    if (count === 10) {
+      alert('🎉 Hurray! You reached 10 😃')
+    }
+    else if (count === 50) {
+      alert('🎉 Amazing! You reached 50 🔥')
+    }
+    else if (count === 100) {
+      alert('🎉 Mind blowing! You reached 100 🥳')
+    }
+  }, [count]);
+
   const toggleTheme = () => {
     if (theme === 'light') setTheme("dark");
     else setTheme("light");
   };
 
-  if (count === 10) {
-    alert('🎉 Hurray! You reached 10 😃')
-  }
-  else if (count === 50) {
-    alert('🎉 Amazing! You reached 50 🔥')
-  }
-  else if (count === 100) {
-    alert('🎉 Mind blowing! You reached 100 🥳')
-  }
-
   return (
-    <div className={`${theme}`}>
-      <button
-      onClick={toggleTheme}
-      >Switch Theme</button>
+    <div className='app'>
+      <div className={`${theme}`}>
+        <button
+        className='btn'
+        onClick={toggleTheme}
+        >Switch Theme</button>
 
-      <h1 className='disp'>Counter : {count}</h1>
+        <h1 className='disp'>Counter : {count}</h1>
 
-      <div className='btn-grp'>
-        <button
-        className='btn'
-        onClick={() => setCount(count+1)}
-        >Increment</button>
-        <button
-        className='btn'
-        disabled={count === 0}
-        onClick={() => setCount(count-1)}
-        >Decrement</button>
-        <button
-        className='btn'
-        onClick={() => setCount(0)}>Reset</button>
+        <div className='btn-grp'>
+          <button
+          className='btn'
+          onClick={() => setCount(count+1)}
+          >Increment</button>
+          <button
+          className='btn'
+          disabled={count === 0}
+          onClick={() => setCount(count-1)}
+          >Decrement</button>
+          <button
+          className='btn'
+          onClick={() => setCount(0)}>Reset</button>
+        </div>
       </div>
     </div>
   )
